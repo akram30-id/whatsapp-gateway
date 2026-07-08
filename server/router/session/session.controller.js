@@ -11,7 +11,9 @@ class ControllerUser extends ConnectionSession {
 		try {
 			let { session_name } = req.body;
 			if (session_name) {
-				if (fs.readdirSync(this.sessionPath).length < 2) {
+				const sessions = fs.readdirSync(this.sessionPath)
+									.filter(dir => dir.startsWith("session_"));
+				if (sessions.length < 2) {
 					if (!fs.existsSync(`${this.sessionPath}/${session_name}`)) {
 						this.createSession(session_name);
 						req.flash("side", "Success Create Session, Scan QR Now!");
